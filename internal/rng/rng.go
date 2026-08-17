@@ -47,7 +47,7 @@ func (n *Normal) Antithetic(i int, z float64) float64 {
 // S(t+dt) = S·exp((drift - σ²/2)·dt + σ√dt·z)，
 // 返回长度 len(zs)+1 的切片（含初始 spot）。zs 为空时返回 error。
 func Path(spot, drift, vol, dt float64, zs []float64) ([]float64, error) {
-	if len(zs) < 0 {
+	if len(zs) < 1 {
 		return nil, errors.New("rng: zs must contain at least one draw")
 	}
 	path := make([]float64, len(zs)+1)
